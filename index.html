@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Priyadarshi Yadav | React Developer</title>
+<meta name="claude:search" content="Developer portfolio website for Priyadarshi Yadav, a React and full stack web developer. Styled like a terminal window with a light and dark theme toggle. Sections cover about, skills, projects (meme generator, Chef Claude, unit converter, Daily Flow) and contact links. Similar to a developer portfolio or personal resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5f8; --panel:#ffffff; --line:#cfd9e2; --text:#1c2733; --muted:#566676;
+  --accent:#0b6aa8; --warm:#9a5a00; --ok:#1c7a46; --bar:#e4eaf0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1720; --panel:#16212d; --line:#26364a; --text:#d8e3ee; --muted:#8a9db1;
+    --accent:#5cc8ff; --warm:#f2b45a; --ok:#6fd49a; --bar:#1d2b3a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1720; --panel:#16212d; --line:#26364a; --text:#d8e3ee; --muted:#8a9db1;
+  --accent:#5cc8ff; --warm:#f2b45a; --ok:#6fd49a; --bar:#1d2b3a; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font:600 14px "JetBrains Mono",monospace}
+nav .brand{color:var(--accent);margin-right:auto;text-decoration:none}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+#theme{font:600 13px "JetBrains Mono",monospace;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:5px 10px;border-radius:4px;cursor:pointer}
+main{max-width:960px;margin:0 auto;padding:0 20px 60px}
+section{padding-top:64px}
+h2{font:700 22px "JetBrains Mono",monospace;margin:0 0 20px}
+h2::before{content:"$ ";color:var(--accent)}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:40px}
+.term .bar{background:var(--bar);padding:8px 14px;display:flex;align-items:center;gap:7px;font:400 12px "JetBrains Mono",monospace;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term .body{padding:22px 22px 26px;font:400 15px/1.8 "JetBrains Mono",monospace;min-height:260px;overflow-x:auto}
+.p{color:var(--ok)} .c{color:var(--accent)} .w{color:var(--warm)} .m{color:var(--muted)}
+.name{font:700 clamp(30px,6vw,52px)/1.15 "JetBrains Mono",monospace;margin:6px 0 4px;color:var(--text)}
+.caret{display:inline-block;width:9px;height:1.1em;background:var(--accent);vertical-align:text-bottom;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ln{white-space:pre-wrap}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{font:600 14px "JetBrains Mono",monospace;padding:9px 16px;border-radius:4px;text-decoration:none;border:1px solid var(--accent);color:var(--accent)}
+.btn.fill{background:var(--accent);color:var(--bg)}
+.btn:hover{opacity:.85}
+.about p{max-width:68ch;margin:0 0 14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.box h3{margin:0 0 10px;font:600 14px "JetBrains Mono",monospace;color:var(--warm)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font:400 13px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:2px 9px;color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.proj h3{margin:0;font:700 18px "JetBrains Mono",monospace;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.status{font:600 12px "JetBrains Mono",monospace;padding:1px 8px;border-radius:3px;border:1px solid}
+.live{color:var(--ok)} .wip{color:var(--warm)}
+.proj p{margin:0;color:var(--muted);flex:1}
+.links{display:flex;gap:16px;flex-wrap:wrap;font:600 14px "JetBrains Mono",monospace}
+.contact a.row{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;color:var(--text);flex-wrap:wrap;font:400 15px "JetBrains Mono",monospace}
+.contact a.row span:first-child{color:var(--muted);min-width:90px}
+.contact a.row:hover span:last-child{color:var(--accent)}
+footer{max-width:960px;margin:0 auto;padding:24px 20px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font:400 13px "JetBrains Mono",monospace;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="#top">~/priyadarshi</a>
+    <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#contact">contact</a>
+    <button id="theme" type="button" aria-label="Toggle light and dark theme">theme</button>
+  </nav>
+</header>
+<main id="top">
+  <div class="term" aria-label="Introduction">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:8px">priyadarshi@portfolio: ~</span></div>
+    <div class="body" id="tbody">
+      <div class="ln" id="l1"></div>
+      <div class="ln" id="l2"></div>
+      <div class="ln" id="l3"></div>
+      <div class="ln" id="l4"></div>
+      <div class="ln" id="l5"></div>
+    </div>
+  </div>
+  <div class="btns">
+    <a class="btn fill" href="#projects">View projects</a>
+    <a class="btn" href="https://github.com/priyadarshiyadav71-creator" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/priyadarshi-yadav-338647377/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <section id="about" class="about">
+    <h2>cat about.md</h2>
+    <p>I’m Priyadarshi, a web developer working my way through full stack development, with React as my main focus right now. I like building small, working apps and shipping them, so every project here is deployed or on its way.</p>
+    <p>My front end toolkit is HTML, CSS, JavaScript, React and Tailwind CSS, built with Vite. I’m growing into the back end side so I can build complete products on my own.</p>
+  </section>
+
+  <section id="skills">
+    <h2>ls skills/</h2>
+    <div class="skills">
+      <div class="box"><h3>languages/</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
+      <div class="box"><h3>frameworks/</h3><div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span></div></div>
+      <div class="box"><h3>tooling/</h3><div class="tags"><span class="tag">Vite</span><span class="tag">VS Code</span><span class="tag">ESLint</span><span class="tag">Prettier</span><span class="tag">Git &amp; GitHub</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>git log --projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <h3>meme-generator <span class="status live">live</span></h3>
+        <p>Pick a meme image, add your own top and bottom text, and see the result update as you type.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+        <div class="links"><a href="https://meme-generator-app-azure.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/priyadarshiyadav71-creator/meme-generator-app" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj">
+        <h3>chef-claude <span class="status live">live</span></h3>
+        <p>Enter the ingredients you have and get a recipe suggestion built around them.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">AI API</span><span class="tag">Vite</span></div>
+        <div class="links"><a href="https://chefclaude-mocha.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/priyadarshiyadav71-creator/chef_claude" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj">
+        <h3>unit-convertor <span class="status wip">in progress</span></h3>
+        <p>Convert values between common units such as length, weight and temperature. Still being built.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        <div class="links"><a href="https://priyadarshiyadav71-creator.github.io/unit-convertor-app/" target="_blank" rel="noopener">Live preview</a><a href="https://github.com/priyadarshiyadav71-creator/unit-convertor-app" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="proj">
+        <h3>daily-flow <span class="status wip">in progress</span></h3>
+        <p>A planner for organizing the day and keeping tasks on track. Not deployed yet.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span></div>
+        <div class="links"><a href="https://github.com/priyadarshiyadav71-creator/Daily-flow" target="_blank" rel="noopener">Source</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>contact --list</h2>
+    <p style="margin:0 0 14px;max-width:60ch">Open to internships, junior roles and collaboration. Email is the fastest way to reach me.</p>
+    <a class="row" href="mailto:priyadarshiyadav71@gmail.com"><span>email</span><span>priyadarshiyadav71@gmail.com</span></a>
+    <a class="row" href="https://github.com/priyadarshiyadav71-creator" target="_blank" rel="noopener"><span>github</span><span>priyadarshiyadav71-creator</span></a>
+    <a class="row" href="https://www.linkedin.com/in/priyadarshi-yadav-338647377/" target="_blank" rel="noopener"><span>linkedin</span><span>priyadarshi-yadav-338647377</span></a>
+  </section>
+</main>
+<footer>© <span id="yr">2026</span> Priyadarshi Yadav. Built with HTML, CSS and JavaScript.</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  function label(){var t=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');btn.textContent=t==='dark'?'[ light ]':'[ dark ]';return t}
+  label();
+  btn.addEventListener('click',function(){var n=label()==='dark'?'light':'dark';root.setAttribute('data-theme',n);label()});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var lines=[
+    ['l1','<span class="p">priyadarshi@portfolio</span><span class="m">:</span><span class="c">~</span><span class="m">$</span> whoami'],
+    ['l2','<div class="name">Priyadarshi Yadav</div>'],
+    ['l3','<span class="p">priyadarshi@portfolio</span><span class="m">:</span><span class="c">~</span><span class="m">$</span> cat role.txt'],
+    ['l4','React developer, growing into full stack.<br><span class="m">Building and shipping small apps with HTML, CSS, JavaScript, React and Tailwind.</span>'],
+    ['l5','<span class="p">priyadarshi@portfolio</span><span class="m">:</span><span class="c">~</span><span class="m">$</span> <span class="caret"></span>']
+  ];
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i){ if(i>=lines.length)return; document.getElementById(lines[i][0]).innerHTML=lines[i][1]; if(reduce){show(i+1)}else{setTimeout(function(){show(i+1)},i%2===0?450:700)} }
+  show(0);
+})();
+</script>
+</body>
+</html>
